@@ -1,0 +1,47 @@
+{
+  "name": "dsh-web-search-exa-local",
+  "version": "1.2.0",
+  "description": "Exa 网页搜索与获取 · 基于 DeepSeek Harness 旧版搜索插件，新增 Exa Contents",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "locale",
+    "build.mjs",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=24.22.3",
+    "dsh": "0.3.0-rc.3"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-web": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.3"
+  },
+  "dsh": {
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ],
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
