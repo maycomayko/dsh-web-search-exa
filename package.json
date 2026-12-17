@@ -1,7 +1,13 @@
 {
   "name": "dsh-web-search-exa-local",
   "version": "1.2.0",
-  "description": "Exa 网页搜索与获取 · 基于 DeepSeek Harness 旧版搜索插件，新增 Exa Contents",
+  "description": "为 DeepSeek Harness 提供 Exa 网页搜索、正文获取与独立的 API Key 设置页",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maycomayko/dsh-web-search-exa.git"
+  },
+  "homepage": "https://github.com/maycomayko/dsh-web-search-exa#readme",
+  "bugs": "https://github.com/maycomayko/dsh-web-search-exa/issues",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -30,6 +36,10 @@
   "peerDependencies": {
     "@deepseek-ai/dsh-web": "0.3.0-rc.3",
     "@deepseek-ai/dsh-credentials": "0.3.0-rc.3"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-web": { "optional": true },
+    "@deepseek-ai/dsh-credentials": { "optional": true }
   },
   "dsh": {
     "client": {
